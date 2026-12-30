@@ -1,3 +1,4 @@
+
 import enum
 from datetime import datetime
 
@@ -15,22 +16,31 @@ class UserRole(str, enum.Enum):
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+        index=True,
+    )
 
     full_name: Mapped[str] = mapped_column(
-        String(100), nullable=False
+        String(100),
+        nullable=False,
     )
 
     email: Mapped[str] = mapped_column(
-        String(255), unique=True, index=True, nullable=False
+        String(255),
+        unique=True,
+        index=True,
+        nullable=False,
     )
 
     phone: Mapped[str] = mapped_column(
-        String(20), nullable=False
+        String(20),
+        nullable=False,
     )
 
     password_hash: Mapped[str] = mapped_column(
-        String(255), nullable=False
+        String(255),
+        nullable=False,
     )
 
     role: Mapped[UserRole] = mapped_column(
@@ -40,7 +50,9 @@ class User(Base):
     )
 
     is_active: Mapped[bool] = mapped_column(
-        Boolean, default=True, nullable=False
+        Boolean,
+        default=True,
+        nullable=False,
     )
 
     created_at: Mapped[datetime] = mapped_column(
@@ -51,5 +63,5 @@ class User(Base):
 
     accounts: Mapped[list["Account"]] = relationship(
         back_populates="owner",
-        cascade="all, delete-orphan",
+        passive_deletes="all",
     )

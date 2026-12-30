@@ -38,7 +38,7 @@ class Transaction(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
     account_id: Mapped[int] = mapped_column(
-        ForeignKey("accounts.id", ondelete="CASCADE"),
+        ForeignKey("accounts.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
     )

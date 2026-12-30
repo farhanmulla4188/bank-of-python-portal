@@ -16,6 +16,11 @@ def deposit_money(
     amount: Decimal,
     description: str | None = None,
 ):
+    if amount <= 0:
+        raise ValueError("Amount must be greater than zero")
+
+    if amount.as_tuple().exponent < -2:
+        raise ValueError("Amount cannot have more than 2 decimal places")
     account = account_repository.get_account_for_update(
         db=db,
         account_id=account_id,
@@ -51,6 +56,11 @@ def withdraw_money(
     amount: Decimal,
     description: str | None = None,
 ):
+    if amount <= 0:
+        raise ValueError("Amount must be greater than zero")
+
+    if amount.as_tuple().exponent < -2:
+        raise ValueError("Amount cannot have more than 2 decimal places")
     account = account_repository.get_account_for_update(
         db=db,
         account_id=account_id,

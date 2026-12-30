@@ -40,7 +40,7 @@ class Account(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+       ForeignKey("users.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
     )
@@ -79,5 +79,5 @@ class Account(Base):
 
     transactions: Mapped[list["Transaction"]] = relationship(
         back_populates="account",
-        cascade="all, delete-orphan",
+        passive_deletes="all",
     )

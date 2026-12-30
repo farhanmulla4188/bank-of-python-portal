@@ -106,10 +106,6 @@ def withdraw(
             detail="Transaction could not be completed",
         )
 
-@router.get(
-    "/{account_id}/transactions",
-    response_model=list[TransactionResponse],
-)
 
 
 
