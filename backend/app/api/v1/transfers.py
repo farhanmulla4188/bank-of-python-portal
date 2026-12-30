@@ -47,11 +47,11 @@ def create_transfer(
         db.commit()
 
         db.refresh(result["sender_transaction"])
-        db.refresh(result["receiver_transaction"])
 
         return {
             "message": "Money transferred successfully",
-            **result,
+            "sender_transaction": result["sender_transaction"],
+            "sender_balance": result["sender_balance"],
         }
 
     except HTTPException:

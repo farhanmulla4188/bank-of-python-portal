@@ -195,6 +195,8 @@ def get_admin_dashboard_stats(
 def get_admin_accounts(
     db: Annotated[Session, Depends(get_db)],
     current_admin: Annotated[User, Depends(get_current_admin)],
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 10,
     search: Annotated[str | None, Query(min_length=1, max_length=20)] = None,
     status: AccountStatus | None = None,
 ):
@@ -202,8 +204,9 @@ def get_admin_accounts(
         db=db,
         search=search,
         status=status,
+        page=page,
+        page_size=page_size,
     )
-
 
 @router.patch("/accounts/{account_id}/block", response_model=AccountResponse)
 def block_admin_account(

@@ -43,6 +43,4 @@ class TransferTransactionResponse(BaseModel):
 class TransferResponse(BaseModel):
     message: str
     sender_transaction: TransferTransactionResponse
-    receiver_transaction: TransferTransactionResponse
     sender_balance: Decimal
-    receiver_balance: Decimal

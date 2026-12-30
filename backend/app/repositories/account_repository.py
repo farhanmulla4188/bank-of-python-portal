@@ -66,10 +66,14 @@ def get_total_accounts(db: Session) -> int:
     return db.scalar(statement) or 0
 
 
+
+
 def get_all_accounts(
     db: Session,
     search: str | None = None,
     status: AccountStatus | None = None,
+    page: int | None = 1,
+    page_size: int | None = 10,
 ):
     statement = select(Account)
 
@@ -80,11 +84,22 @@ def get_all_accounts(
         )
 
     if status is not None:
-        statement = statement.where(Account.status == status)
+        statement = statement.where(
+            Account.status == status
+        )
 
     statement = statement.order_by(Account.id.desc())
 
+    if page is not None and page_size is not None:
+        statement = (
+            statement
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+
     return list(db.scalars(statement).all())
+
+
 def get_account_details_by_id(
     db: Session,
     account_id: int,

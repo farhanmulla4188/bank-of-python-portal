@@ -110,13 +110,12 @@ def test_successful_transfer(client):
     assert data["message"] == "Money transferred successfully"
 
     assert data["sender_transaction"]["transaction_type"] == "withdrawal"
-    assert data["receiver_transaction"]["transaction_type"] == "deposit"
-
     assert data["sender_transaction"]["amount"] == "1000.00"
-    assert data["receiver_transaction"]["amount"] == "1000.00"
 
     assert data["sender_balance"] == "4000.00"
-    assert data["receiver_balance"] == "1000.00"
+
+    assert "receiver_transaction" not in data
+    assert "receiver_balance" not in data
 
     assert get_account_balance(
         client,

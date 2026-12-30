@@ -58,16 +58,23 @@ def activate_user(
     return user
 
 
+
 def get_all_accounts(
     db: Session,
     search: str | None = None,
     status: AccountStatus | None = None,
+    page: int = 1,
+    page_size: int = 10,
 ):
     return account_repository.get_all_accounts(
         db=db,
         search=search,
         status=status,
+        page=page,
+        page_size=page_size,
     )
+
+
 def export_all_accounts(
     db: Session,
     search: str | None = None,
@@ -77,7 +84,10 @@ def export_all_accounts(
         db=db,
         search=search,
         status=status,
+        page=None,
+        page_size=None,
     )
+
 
 def block_account(
     db: Session,

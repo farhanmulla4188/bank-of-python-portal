@@ -1,4 +1,5 @@
 
+import csv
 from uuid import uuid4
 
 from app.models.user import User
@@ -746,6 +747,89 @@ def test_admin_search_account_number(client, db_session):
 
     assert len(accounts) == 1
     assert accounts[0]["account_number"] == account.account_number
+
+
+# =========================================
+# ADMIN ACCOUNT PAGINATION TESTS
+# =========================================
+
+def test_admin_accounts_pagination_page_one_and_two(client, db_session):
+    token = create_admin_and_get_token(db_session, client)
+
+    created_accounts = [
+        create_test_account(db_session)
+        for _ in range(3)
+    ]
+
+    expected_ids = sorted(
+        [account.id for account in created_accounts],
+        reverse=True,
+    )
+
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Page 1: first two accounts
+    page_one_response = client.get(
+        "/api/v1/admin/accounts?page=1&page_size=2",
+        headers=headers,
+    )
+
+    assert page_one_response.status_code == 200
+
+    page_one_accounts = page_one_response.json()
+
+    assert len(page_one_accounts) == 2
+    assert [account["id"] for account in page_one_accounts] == expected_ids[:2]
+
+    # Page 2: remaining account
+    page_two_response = client.get(
+        "/api/v1/admin/accounts?page=2&page_size=2",
+        headers=headers,
+    )
+
+    assert page_two_response.status_code == 200
+
+    page_two_accounts = page_two_response.json()
+
+    assert len(page_two_accounts) == 1
+    assert [account["id"] for account in page_two_accounts] == expected_ids[2:]
+
+
+def test_admin_accounts_pagination_respects_page_size(client, db_session):
+    token = create_admin_and_get_token(db_session, client)
+
+    for _ in range(3):
+        create_test_account(db_session)
+
+    response = client.get(
+        "/api/v1/admin/accounts?page=1&page_size=1",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+
+def test_admin_accounts_pagination_rejects_invalid_page(client, db_session):
+    token = create_admin_and_get_token(db_session, client)
+
+    response = client.get(
+        "/api/v1/admin/accounts?page=0",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_admin_accounts_pagination_rejects_large_page_size(client, db_session):
+    token = create_admin_and_get_token(db_session, client)
+
+    response = client.get(
+        "/api/v1/admin/accounts?page_size=101",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 422
 
 # =========================================
 # ADMIN ACCOUNT BLOCK / UNBLOCK TESTS
@@ -1625,3 +1709,50 @@ def test_admin_transaction_csv_export_sanitizes_formula_injection(
     assert rows[1][5] == (
         "'=HYPERLINK(\"https://example.com\",\"Click\")"
     )
+# =========================================
+# ADMIN ACCOUNT CSV EXPORT TESTS
+# =========================================
+
+def test_admin_accounts_csv_export_returns_all_accounts(client, db_session):
+    token = create_admin_and_get_token(db_session, client)
+
+    created_accounts = [
+        create_test_account(db_session)
+        for _ in range(15)
+    ]
+
+    expected_account_numbers = {
+        account.account_number
+        for account in created_accounts
+    }
+
+    response = client.get(
+        "/api/v1/admin/accounts/export",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 200
+    assert "text/csv" in response.headers["content-type"]
+    assert 'filename="admin_accounts.csv"' in response.headers["content-disposition"]
+
+    rows = list(csv.reader(response.text.splitlines()))
+
+    # Header + 15 accounts
+    assert len(rows) == 16
+
+    assert rows[0] == [
+        "Account ID",
+        "Account Number",
+        "User ID",
+        "Account Type",
+        "Balance",
+        "Status",
+        "Created At",
+    ]
+
+    exported_account_numbers = {
+        row[1]
+        for row in rows[1:]
+    }
+
+    assert exported_account_numbers == expected_account_numbers
