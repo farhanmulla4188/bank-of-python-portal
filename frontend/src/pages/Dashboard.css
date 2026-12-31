@@ -305,9 +305,6 @@
 }
 
 @media (max-width: 760px) {
-  
-  }
-
   .admin-main {
     padding: 25px 18px;
   }
@@ -320,7 +317,7 @@
     align-items: flex-start;
     flex-direction: column;
   }
-
+}
 
 @media (max-width: 480px) {
   .admin-stats-grid,
