@@ -1,0 +1,357 @@
+
+.account-details-page {
+  min-height: 100vh;
+  background: #EDE1CC;
+  color: #1C1B19;
+}
+
+.account-details-header {
+  min-height: 78px;
+  padding: 15px 5%;
+  background: #3B0712;
+  color: #EDE1CC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-details-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #B08D57;
+}
+
+.account-details-brand h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+.account-details-brand span {
+  display: block;
+  margin-top: 4px;
+  color: #EDE1CC;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.account-details-header-right {
+  color: #EDE1CC;
+  font-size: 14px;
+}
+
+.account-details-content {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 5%;
+}
+
+.account-details-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.account-details-eyebrow {
+  margin: 0 0 8px;
+  color: #9A6B25;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.account-details-heading h1 {
+  margin: 0;
+  color: #3B0712;
+  font-size: 32px;
+}
+
+.account-details-heading > div > p:last-child {
+  color: #5A615D;
+  margin-top: 9px;
+}
+
+.account-refresh-button,
+.account-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.account-refresh-button {
+  background: #06392F;
+  color: #EDE1CC;
+  border: none;
+}
+
+.account-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.account-back-button {
+  margin-bottom: 25px;
+  background: transparent;
+  color: #3B0712;
+  border: 1px solid #B08D57;
+}
+
+.account-back-button:hover {
+  background: #F1E6D4;
+}
+
+.account-overview-card {
+  padding: 30px;
+  margin-bottom: 30px;
+  background: #06392F;
+  color: #EDE1CC;
+  border-radius: 8px;
+  box-shadow: 0 5px 18px rgba(41, 27, 24, 0.08);
+}
+
+.account-overview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account-overview-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(176, 141, 87, 0.2);
+  color: #B08D57;
+  border-radius: 6px;
+}
+
+.account-details-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.account-details-status.active {
+  background: #EBF3EE;
+  color: #1F6B4E;
+}
+
+.account-details-status.inactive,
+.account-details-status.blocked {
+  background: #F7ECEC;
+  color: #8A2C2C;
+}
+
+.account-details-type {
+  margin: 24px 0 8px;
+  color: #D9C9AB;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.account-overview-card > h2 {
+  margin: 0;
+  font-size: 36px;
+  color: #EDE1CC;
+}
+
+.account-balance-label {
+  display: block;
+  margin-top: 8px;
+  color: #D9C9AB;
+  font-size: 12px;
+}
+
+.account-information,
+.account-transactions {
+  padding: 27px;
+  margin-bottom: 28px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  border-radius: 7px;
+}
+
+.account-information > h2,
+.account-transactions-heading h2 {
+  margin: 0 0 23px;
+  color: #3B0712;
+  font-size: 21px;
+}
+
+.account-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px 20px;
+}
+
+.account-information-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.account-information-grid span {
+  color: #5A615D;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.account-information-grid strong {
+  color: #291B18;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.account-transactions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.account-transactions-heading h2 {
+  margin-bottom: 0;
+}
+
+.account-transactions-heading > span {
+  color: #5A615D;
+  font-size: 12px;
+}
+
+.account-transactions-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.account-transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.account-transactions-table th {
+  padding: 14px;
+  background: #EDE1CC;
+  color: #5A615D;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.account-transactions-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #E2D7C5;
+  color: #291B18;
+  font-size: 13px;
+}
+
+.account-transaction-type {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.account-transaction-type > span {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.account-transaction-type .deposit {
+  background: #EBF3EE;
+  color: #1F6B4E;
+}
+
+.account-transaction-type .withdrawal {
+  background: #F7ECEC;
+  color: #8A2C2C;
+}
+
+.deposit-text {
+  color: #1F6B4E !important;
+  font-weight: 700;
+}
+
+.withdrawal-text {
+  color: #8A2C2C !important;
+  font-weight: 700;
+}
+
+.account-details-message,
+.account-details-error {
+  padding: 20px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.account-details-message {
+  background: #EDE1CC;
+  color: #5A615D;
+}
+
+.account-details-error {
+  margin: 30px 0;
+  background: #F7ECEC;
+  color: #8A2C2C;
+}
+
+@media (max-width: 800px) {
+  .account-information-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .account-details-header {
+    padding: 15px 4%;
+  }
+
+  .account-details-content {
+    padding: 30px 4%;
+  }
+
+  .account-details-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-details-heading h1 {
+    font-size: 27px;
+  }
+
+  .account-overview-card,
+  .account-information,
+  .account-transactions {
+    padding: 20px;
+  }
+
+  .account-information-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .account-overview-card > h2 {
+    font-size: 30px;
+  }
+}

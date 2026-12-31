@@ -1,0 +1,367 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #EDE1CC;
+  color: #291B18;
+}
+
+.admin-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #06392F;
+  color: #EDE1CC;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #B08D57;
+  color: #B08D57;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.admin-brand strong,
+.admin-brand small {
+  display: block;
+}
+
+.admin-brand strong {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.admin-brand small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  color: #B08D57;
+}
+
+.admin-sidebar-label {
+  margin-top: 65px;
+  margin-bottom: 16px;
+  color: #B08D57;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.admin-nav-active {
+  padding: 14px;
+  background: rgba(237, 225, 204, 0.12);
+  border-left: 3px solid #B08D57;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(237, 225, 204, 0.2);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  color: #E2D7C5;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 35px 5%;
+  min-width: 0;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #E2D7C5;
+}
+
+.admin-overline,
+.admin-section-heading > div > span,
+.admin-welcome > div > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9A6B25;
+}
+
+.admin-header h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 10px 0 0;
+}
+
+.admin-logout,
+.admin-refresh,
+.admin-error button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 11px 16px;
+  background: transparent;
+  border: 1px solid #B08D57;
+  color: #3B0712;
+  font-size: 12px;
+}
+
+.admin-welcome {
+  margin: 30px 0;
+  padding: 25px 28px;
+  background: #3B0712;
+  color: #EDE1CC;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-welcome h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 9px 0;
+}
+
+.admin-welcome p {
+  font-size: 12px;
+  color: #E2D7C5;
+  margin: 0;
+}
+
+.admin-role {
+  border: 1px solid #B08D57;
+  padding: 9px 12px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #B08D57;
+}
+
+.admin-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 18px;
+  gap: 12px;
+}
+
+.admin-section-heading h2,
+.admin-user-summary h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 7px 0 0;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-stat-card,
+.admin-finance-card,
+.admin-user-summary {
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  padding: 22px;
+}
+
+.admin-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #5A615D;
+  font-size: 12px;
+}
+
+.admin-stat-top svg {
+  color: #B08D57;
+}
+
+.admin-stat-card > strong {
+  display: block;
+  margin-top: 22px;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.admin-finance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-finance-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.finance-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.deposit-icon {
+  background: #EBF3EE;
+  color: #1F6B4E;
+}
+
+.withdrawal-icon {
+  background: #F7ECEC;
+  color: #8A2C2C;
+}
+
+.admin-finance-card > span {
+  color: #5A615D;
+  font-size: 12px;
+}
+
+.admin-finance-card > strong {
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.admin-finance-card > small {
+  color: #5A615D;
+  font-size: 11px;
+}
+
+.admin-user-summary {
+  margin-top: 20px;
+}
+
+.admin-user-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.admin-user-counts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-user-counts strong {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.admin-user-counts span {
+  font-size: 11px;
+  color: #5A615D;
+}
+
+.admin-message,
+.admin-error {
+  padding: 20px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  margin-top: 25px;
+}
+
+.admin-error {
+  color: #8A2C2C;
+}
+
+.admin-error button {
+  margin-top: 12px;
+}
+
+@media (max-width: 1050px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  
+  }
+
+  .admin-main {
+    padding: 25px 18px;
+  }
+
+  .admin-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+
+@media (max-width: 480px) {
+  .admin-stats-grid,
+  .admin-finance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-user-counts {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stat-card {
+    padding: 18px;
+  }
+}
+
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 7px;
+  color: #EDE1CC;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-nav-item.active {
+  color: #FFFFFF;
+  background: rgba(176, 141, 87, 0.2);
+  border-color: rgba(176, 141, 87, 0.45);
+}

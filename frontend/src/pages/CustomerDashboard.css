@@ -1,0 +1,914 @@
+
+/* =====================================
+   F.M FINANCIAL - CUSTOMER DASHBOARD
+===================================== */
+
+.customer-dashboard {
+  min-height: 100vh;
+  background: #EDE1CC;
+  color: #1C1B19;
+  font-family: inherit;
+}
+
+/* HEADER */
+
+.customer-header {
+  min-height: 82px;
+  padding: 15px 5%;
+  background: #3B0712;
+  color: #EDE1CC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 2px solid #B08D57;
+}
+
+.customer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.customer-brand > svg {
+  color: #B08D57;
+}
+
+.customer-brand h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.customer-brand span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #D5C3A5;
+  letter-spacing: 1px;
+}
+
+.customer-header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+
+.customer-logout {
+  padding: 10px 18px;
+  background: transparent;
+  color: #EDE1CC;
+  border: 1px solid #B08D57;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.customer-logout:hover {
+  background: #B08D57;
+  color: #291B18;
+}
+
+/* MAIN CONTENT */
+
+.customer-content {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 42px 0 65px;
+}
+
+.customer-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.customer-eyebrow {
+  margin: 0 0 9px;
+  color: #8A6A3D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.customer-welcome h1 {
+  margin: 0;
+  color: #3B0712;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 600;
+}
+
+.customer-welcome > div > p:last-child {
+  margin: 10px 0 0;
+  color: #5A615D;
+  font-size: 14px;
+}
+
+.customer-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  background: #06392F;
+  color: #EDE1CC;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.customer-refresh:hover {
+  background: #1F6B4E;
+}
+
+.customer-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ERROR */
+
+.customer-error {
+  margin-bottom: 22px;
+  padding: 14px 17px;
+  background: #F7ECEC;
+  color: #8A2C2C;
+  border-left: 4px solid #8A2C2C;
+  border-radius: 4px;
+}
+
+/* STATISTICS */
+
+.customer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 45px;
+}
+
+.customer-stat-card {
+  min-width: 0;
+  padding: 24px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(41, 27, 24, 0.05);
+}
+
+.balance-card {
+  background: #06392F;
+  color: #EDE1CC;
+  border-color: #06392F;
+}
+
+.customer-stat-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 19px;
+  background: rgba(176, 141, 87, 0.15);
+  color: #B08D57;
+  border-radius: 5px;
+}
+
+.customer-stat-card p {
+  margin: 0 0 10px;
+  color: #5A615D;
+  font-size: 13px;
+}
+
+.balance-card p {
+  color: #D5C3A5;
+}
+
+.customer-stat-card h2 {
+  margin: 0;
+  color: #3B0712;
+  font-size: clamp(21px, 3vw, 27px);
+  overflow-wrap: anywhere;
+}
+
+.balance-card h2 {
+  color: #EDE1CC;
+}
+
+.customer-stat-card > span {
+  display: block;
+  margin-top: 10px;
+  color: #77766C;
+  font-size: 12px;
+}
+
+.balance-card > span {
+  color: #C5B99F;
+}
+
+.customer-stat-card .customer-holder-name {
+  font-size: 20px;
+}
+
+/* SECTIONS */
+
+.customer-section {
+  margin-top: 38px;
+}
+
+.customer-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.customer-section-heading h2 {
+  margin: 0;
+  color: #3B0712;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.customer-message {
+  padding: 24px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  border-radius: 6px;
+  color: #5A615D;
+}
+
+/* ACCOUNT CARDS */
+
+.customer-account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.customer-account-card {
+  min-width: 0;
+  padding: 24px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(41, 27, 24, 0.05);
+}
+
+.customer-account-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.customer-account-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #06392F;
+  color: #B08D57;
+  border-radius: 5px;
+}
+
+.customer-status {
+  padding: 6px 11px;
+  background: #EBF3EE;
+  color: #1F6B4E;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.customer-status.blocked {
+  background: #F7ECEC;
+  color: #8A2C2C;
+}
+
+.customer-account-type {
+  margin: 22px 0 7px;
+  color: #5A615D;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.customer-account-card h3 {
+  margin: 0;
+  color: #3B0712;
+  font-size: 26px;
+}
+
+.customer-account-number {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #E2D7C5;
+}
+
+.customer-account-number span {
+  color: #77766C;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.customer-account-number strong {
+  color: #291B18;
+  font-size: 15px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+/* QUICK ACTIONS */
+
+.customer-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.customer-action {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #F1E6D4;
+  color: #06392F;
+  border: 1px solid #E2D7C5;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customer-action:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .customer-content {
+    width: 92%;
+  }
+
+  .customer-stats {
+    gap: 12px;
+  }
+
+  .customer-stat-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  .customer-header {
+    padding: 15px 4%;
+    flex-wrap: wrap;
+  }
+
+  .customer-header-right {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .customer-brand h2 {
+    font-size: 16px;
+  }
+
+  .customer-content {
+    width: 92%;
+    padding-top: 28px;
+  }
+
+  .customer-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-action {
+    min-height: 75px;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 380px) {
+  .customer-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .customer-account-card {
+    padding: 18px;
+  }
+}
+
+
+/* ==========================================
+   CUSTOMER DASHBOARD SECURITY SUMMARY
+========================================== */
+
+.customer-security-section {
+  background: #ffffff;
+  border: 1px solid #e2d7c5;
+  border-radius: 16px;
+  padding: 26px;
+  margin-top: 28px;
+}
+
+.customer-security-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.customer-security-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #3b0712;
+}
+
+.customer-security-title h2 {
+  color: #291b18;
+  margin: 4px 0;
+  font-size: 21px;
+}
+
+.customer-security-title span {
+  color: #5a615d;
+  font-size: 13px;
+}
+
+.customer-security-manage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #3b0712;
+  background: #3b0712;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-security-manage:hover {
+  background: #291b18;
+}
+
+.customer-security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.customer-security-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e2d7c5;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.customer-security-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1e6d4;
+  color: #3b0712;
+  border-radius: 11px;
+}
+
+.customer-security-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.customer-security-item span {
+  color: #5a615d;
+  font-size: 12px;
+}
+
+.customer-security-item strong {
+  color: #291b18;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.customer-security-item .customer-security-active {
+  color: #1f6b4e;
+}
+
+.customer-security-item .customer-security-inactive {
+  color: #8a2c2c;
+}
+
+.customer-security-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2d7c5;
+  color: #5a615d;
+}
+
+.customer-security-footer svg {
+  color: #1f6b4e;
+  flex-shrink: 0;
+}
+
+.customer-security-footer p {
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .customer-security-section {
+    padding: 18px;
+  }
+
+  .customer-security-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-security-heading {
+    align-items: flex-start;
+  }
+
+  .customer-security-title h2 {
+    font-size: 18px;
+  }
+
+  .customer-security-manage {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================
+   RECENT TRANSACTIONS
+========================================== */
+
+.customer-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid #e2d7c5;
+  border-radius: 8px;
+  background: #f1e6d4;
+  color: #3b0712;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.customer-view-all:hover {
+  background: #3b0712;
+  color: #ede1cc;
+}
+
+.customer-recent-transactions {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf9;
+  border: 1px solid #e2d7c5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.customer-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e2d7c5;
+}
+
+.customer-recent-item:last-child {
+  border-bottom: none;
+}
+
+.customer-transaction-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.transaction-credit {
+  background: #ebf3ee;
+  color: #1f6b4e;
+}
+
+.transaction-debit {
+  background: #f7ecec;
+  color: #8a2c2c;
+}
+
+.customer-transaction-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-transaction-details strong {
+  color: #291b18;
+  font-size: 14px;
+}
+
+.customer-transaction-details span {
+  color: #5a615d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.customer-transaction-details small {
+  color: #777;
+  font-size: 11px;
+}
+
+.customer-transaction-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.customer-transaction-amount strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.transaction-credit-text {
+  color: #1f6b4e;
+}
+
+.transaction-debit-text {
+  color: #8a2c2c;
+}
+
+.customer-transaction-amount small {
+  color: #777;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .customer-recent-item {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .customer-transaction-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .customer-transaction-details span {
+    font-size: 12px;
+  }
+
+  .customer-transaction-amount strong {
+    font-size: 12px;
+  }
+
+  .customer-transaction-amount small {
+    font-size: 10px;
+  }
+
+  .customer-view-all {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   MONTHLY FINANCIAL SUMMARY
+========================================== */
+
+.customer-month-label {
+  display: block;
+  margin-top: 7px;
+  color: #5A615D;
+  font-size: 13px;
+}
+
+.customer-monthly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.customer-monthly-card {
+  min-width: 0;
+  padding: 23px;
+  background: #fffdf9;
+  border: 1px solid #E2D7C5;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(41, 27, 24, 0.04);
+}
+
+.customer-monthly-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.customer-monthly-card-top > span {
+  color: #5A615D;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customer-monthly-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.monthly-deposit-icon {
+  color: #1F6B4E;
+  background: #EBF3EE;
+}
+
+.monthly-withdrawal-icon {
+  color: #8A2C2C;
+  background: #F7ECEC;
+}
+
+.monthly-net-icon {
+  color: #9A6B25;
+  background: #F8F1E3;
+}
+
+.customer-monthly-card > p {
+  margin: 0 0 9px;
+  color: #5A615D;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.customer-monthly-card h3 {
+  margin: 0 0 10px;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.monthly-deposit-text {
+  color: #1F6B4E;
+}
+
+.monthly-withdrawal-text {
+  color: #8A2C2C;
+}
+
+.customer-monthly-card > small {
+  color: #777D77;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .customer-monthly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-monthly-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .customer-monthly-card {
+    padding: 19px;
+  }
+
+  .customer-monthly-card h3 {
+    font-size: 22px;
+  }
+}
+
+
+/* ==========================================
+   SIX-MONTH CASH FLOW CHART
+========================================== */
+
+.customer-cashflow-card {
+  width: 100%;
+  padding: 24px;
+  background: #F1E6D4;
+  border: 1px solid #E2D7C5;
+  border-radius: 14px;
+}
+
+.customer-cashflow-chart {
+  width: 100%;
+  height: 340px;
+}
+
+.customer-cashflow-caption {
+  margin: 12px 0 0;
+  color: #5A615D;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.customer-chart-tooltip {
+  min-width: 190px;
+  padding: 13px 15px;
+  background: #FFFFFF;
+  border: 1px solid #E2D7C5;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(28, 27, 25, 0.10);
+}
+
+.customer-chart-tooltip > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #291B18;
+  font-size: 13px;
+}
+
+.customer-chart-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.customer-chart-tooltip-row span {
+  font-weight: 500;
+}
+
+.customer-chart-tooltip-row strong {
+  color: #291B18;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .customer-cashflow-card {
+    padding: 14px 8px;
+  }
+
+  .customer-cashflow-chart {
+    height: 290px;
+  }
+
+  .customer-cashflow-caption {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}

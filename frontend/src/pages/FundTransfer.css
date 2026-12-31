@@ -1,0 +1,205 @@
+
+.fund-transfer-page {
+  min-height: 100vh;
+  background: #F1E6D4;
+  color: #1C1B19;
+}
+
+.fund-transfer-header {
+  min-height: 82px;
+  padding: 16px 5%;
+  background: #3B0712;
+  color: #EDE1CC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fund-transfer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fund-transfer-brand h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+
+.fund-transfer-brand span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #D7C3A4;
+}
+
+.fund-transfer-header > span {
+  font-size: 14px;
+}
+
+.fund-transfer-content {
+  width: min(900px, 92%);
+  margin: 45px auto;
+}
+
+.fund-transfer-heading {
+  margin-bottom: 28px;
+}
+
+.fund-transfer-eyebrow {
+  margin: 0 0 9px;
+  color: #9A6B25;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.fund-transfer-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 34px);
+  color: #3B0712;
+}
+
+.fund-transfer-heading > div > p:last-child {
+  margin-top: 9px;
+  color: #5A615D;
+  font-size: 14px;
+}
+
+.fund-transfer-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #FFFDF8;
+  border: 1px solid #E2D7C5;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(41, 27, 24, 0.06);
+}
+
+.fund-transfer-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+  color: #3B0712;
+}
+
+.fund-transfer-card-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.fund-transfer-card-heading p {
+  margin: 5px 0 0;
+  color: #77736C;
+  font-size: 13px;
+}
+
+.fund-transfer-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fund-transfer-card label {
+  margin-top: 10px;
+  color: #291B18;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fund-transfer-card input,
+.fund-transfer-card select,
+.fund-transfer-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #D8CCB9;
+  border-radius: 7px;
+  background: #FFFEFB;
+  color: #291B18;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.fund-transfer-card input:focus,
+.fund-transfer-card select:focus,
+.fund-transfer-card textarea:focus {
+  border-color: #9A6B25;
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.12);
+}
+
+.fund-transfer-card textarea {
+  resize: vertical;
+}
+
+.fund-transfer-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: #3B0712;
+  color: #EDE1CC;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fund-transfer-card button:hover:not(:disabled) {
+  background: #06392F;
+}
+
+.fund-transfer-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fund-transfer-error,
+.fund-transfer-success {
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.fund-transfer-error {
+  background: #F7ECEC;
+  color: #8A2C2C;
+  border: 1px solid #E9CACA;
+}
+
+.fund-transfer-success {
+  background: #EBF3EE;
+  color: #1F6B4E;
+  border: 1px solid #C8DFD0;
+}
+
+@media (max-width: 600px) {
+  .fund-transfer-header {
+    padding: 14px 4%;
+  }
+
+  .fund-transfer-brand h2 {
+    font-size: 16px;
+  }
+
+  .fund-transfer-content {
+    margin: 28px auto;
+  }
+
+  .fund-transfer-card {
+    padding: 20px 16px;
+  }
+
+  .fund-transfer-header > span {
+    font-size: 12px;
+  }
+}
